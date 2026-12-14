@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import Notices from '../components/Notices.astro';
 
 interface Props {
   title: string;
@@ -38,12 +39,15 @@ const ogImage = new URL(sitePath('img/entrance.jpg'), Astro.site);
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     <Header />
     <main id="main" tabindex="-1">
+      <Notices />
       {breadcrumbs.length > 0 && <Breadcrumb items={breadcrumbs} />}
       <slot />
     </main>
     <Footer />
     <MobileBar />
     <script>
+      import { markToday, showNotices } from '../scripts/status';
+
       const textSize = document.querySelector<HTMLButtonElement>('#text-size')!;
       const sizeKey = 'songlim-large-text';
       function setLargeText(enabled: boolean) {
@@ -83,19 +87,8 @@ const ogImage = new URL(sitePath('img/entrance.jpg'), Astro.site);
         if (!event.matches && menu.open) menu.close();
       });
 
-      const weekday = new Intl.DateTimeFormat('ko-KR', {
-        weekday: 'short',
-        timeZone: 'Asia/Seoul',
-      }).format(new Date());
-      document.querySelectorAll<HTMLTableRowElement>('[data-day]').forEach((row) => {
-        if (row.dataset.day !== weekday) return;
-        row.setAttribute('aria-current', 'date');
-        row.querySelector<HTMLElement>('.today-label')!.hidden = false;
-        row.closest('.now')!.querySelector('[data-today-status]')!.textContent =
-          row.hasAttribute('data-closed')
-            ? `오늘(${weekday})은 쉽니다`
-            : `오늘(${weekday})은 ${row.cells[1].textContent?.trim()} 진료합니다`;
-      });
+      showNotices();
+      markToday();
     </script>
   </body>
 </html>

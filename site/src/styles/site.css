@@ -444,3 +444,47 @@ address { font-style: normal; }
   .care-symptom { font-size: 1.25rem; }
   .treatment-herb-photo { order: -1; }
 }
+
+.notices {
+  background: var(--paper-2);
+  border-block-end: 1px solid var(--line);
+}
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  align-items: baseline;
+  padding-block: 1rem;
+  border-inline-start: 4px solid var(--holiday);
+  padding-inline-start: 1rem;
+}
+.notice[hidden] { display: none; }
+.notice + .notice:not([hidden]) { border-block-start: 1px solid var(--line); }
+.notice strong { font-weight: 600; color: var(--holiday); }
+.notice span { color: var(--ink); }
+
+.table-scroll { margin-block-start: 2rem; overflow-x: auto; }
+.insurance-table { inline-size: 100%; border-collapse: collapse; }
+.insurance-table :is(th, td) {
+  padding: 1rem .75rem;
+  text-align: start;
+  vertical-align: top;
+  border-block-end: 1px solid var(--line);
+}
+.insurance-table thead th {
+  color: var(--ink-2);
+  font-size: 1rem;
+  font-weight: 500;
+  border-block-end-color: var(--ink-2);
+}
+.insurance-table tbody th { inline-size: 36%; font-weight: 600; }
+.insurance-kind { inline-size: 9em; color: var(--pine); font-weight: 600; }
+.insurance-table .direction-link { display: inline-block; margin-block-start: .5rem; }
+.care-insurance-link { margin-block-start: 2rem; }
+@media (max-width: 640px) {
+  .insurance-table thead { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
+  .insurance-table :is(tr, th, td) { display: block; inline-size: auto; }
+  .insurance-table tbody tr { padding-block: 1.25rem; border-block-end: 1px solid var(--line); }
+  .insurance-table tbody :is(th, td) { inline-size: auto; padding: 0; border: 0; }
+  .insurance-table .insurance-kind { margin-block: .25rem .5rem; }
+}

@@ -1,0 +1,21 @@
+---
+import { allNotices, checkNoticesFile } from '../data/schedule';
+
+checkNoticesFile();
+
+// 빌드 시점에 이미 끝난 공지는 뺀다. 지금 보여 줄지는 방문 날짜로 브라우저가 정한다.
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+const upcoming = allNotices.filter(({ to }) => to >= today);
+---
+{upcoming.length > 0 && (
+  <section class="notices" aria-label="공지" data-notices hidden>
+    <div class="wrap">
+      {upcoming.map(({ title, body, from, to }) => (
+        <div class="notice" data-from={from} data-to={to} hidden>
+          <strong>{title}</strong>
+          {body && <span>{body}</span>}
+        </div>
+      ))}
+    </div>
+  </section>
+)}

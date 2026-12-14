@@ -1,8 +1,11 @@
+import { hours } from './schedule';
+
 export function sitePath(path = '') {
   return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
 }
 
 const naverPlaceUrl = 'https://map.naver.com/p/entry/place/11687480';
+const kakaoPlaceUrl = 'https://place.map.kakao.com/9159967';
 
 export const clinic = {
   name: '송림한의원',
@@ -26,23 +29,11 @@ export const clinic = {
   ],
   maps: [
     { label: '네이버 지도에서 보기', url: naverPlaceUrl },
-    { label: '카카오맵에서 보기', url: 'https://map.kakao.com/?q=%EC%86%A1%EB%A6%BC%ED%95%9C%EC%9D%98%EC%9B%90' },
+    { label: '카카오맵에서 보기', url: kakaoPlaceUrl },
   ],
 };
 
-const fullDay = { label: '오전 9시 – 오후 6시', closes: '18:00' };
-const shortDay = { label: '오전 9시 – 오후 1시', closes: '13:00' };
-export const hours = [
-  { day: '월', schemaDay: 'Monday', ...fullDay },
-  { day: '화', schemaDay: 'Tuesday', ...fullDay },
-  { day: '수', schemaDay: 'Wednesday', ...shortDay },
-  { day: '목', schemaDay: 'Thursday', ...fullDay },
-  { day: '금', schemaDay: 'Friday', ...fullDay },
-  { day: '토', schemaDay: 'Saturday', ...shortDay },
-  { day: '일', schemaDay: 'Sunday', label: '휴진', closes: null },
-];
-export const hoursSummary = `월·화·목·금 ${fullDay.label}, 수·토 ${shortDay.label} · 일·공휴일 휴진`;
-export const lunch = '점심시간 오후 1시 – 2시';
+export { hours, hoursSummary, lunch } from './schedule';
 
 export const care = [
   {
@@ -106,9 +97,10 @@ export const navigation = [
     ],
   },
   {
-    label: '서류 발급', path: 'documents/',
+    label: '보험·서류', path: 'insurance/',
     children: [
-      { label: '보험 청구 서류', path: 'documents/#claim-docs' },
+      { label: '보험 적용 한눈에 보기', path: 'insurance/' },
+      { label: '서류 발급 안내', path: 'documents/' },
       { label: '실손보험 간편 청구', path: 'documents/#silson' },
     ],
   },
@@ -124,7 +116,7 @@ export const medicalClinic = {
   '@type': 'MedicalClinic',
   name: clinic.name,
   url: new URL(sitePath(), import.meta.env.SITE).href,
-  sameAs: [naverPlaceUrl],
+  sameAs: [naverPlaceUrl, kakaoPlaceUrl],
   telephone: clinic.internationalPhone,
   address: { '@type': 'PostalAddress', ...clinic.address },
   geo: { '@type': 'GeoCoordinates', latitude: 37.475763, longitude: 126.645339 },

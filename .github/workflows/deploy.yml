@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
@@ -17,18 +20,26 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
     steps:
       - uses: actions/checkout@v4
-      - uses: withastro/action@v3
         with:
-          path: site
+          sparse-checkout: |
+            /site/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
           node-version: 22
-          package-manager: npm
+      - run: npm ci
+      - run: npm run build
         env:
-          # v3 skips lockfile detection when package-manager is set.
-          LOCKFILE: package-lock.json
           SITE_URL: ${{ vars.SITE_URL }}
           BASE_PATH: ${{ vars.BASE_PATH }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/dist
 
   deploy:
     needs: build

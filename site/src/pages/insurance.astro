@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import CallBlock from '../components/CallBlock.astro';
+import { sitePath } from '../data/clinic';
+const title = '보험 적용 한눈에 보기';
+const description = '송림한의원 진료에 어떤 보험이 적용되는지 한눈에 정리했습니다. 교통사고 자동차보험, 건강보험 한약 처방, 실손보험 청구와 필요한 서류, 보험이 적용되지 않는 공진단·한방 다이어트를 안내합니다.';
+const rows = [
+  {
+    when: '교통사고로 다치셨을 때',
+    insurance: '자동차보험',
+    covers: '진료, 침, 약침, 부항, 한약 치료',
+    path: 'care/car-accident/', link: '교통사고 진료 안내',
+  },
+  {
+    when: '기능성 소화불량 · 알레르기 비염 · 허리 디스크 · 뇌혈관질환 후유증 · 생리통 · 안면마비',
+    insurance: '건강보험 한약',
+    covers: '건강보험이 적용되는 한약 처방. 약제비는 실손보험으로 청구',
+    path: 'care/herb-insurance/', link: '한약 건강보험 안내',
+  },
+  {
+    when: '실손보험에 가입되어 있을 때',
+    insurance: '실손보험 청구',
+    covers: '실손24 또는 네이버페이로 간편 청구. 청구 서류 발급',
+    path: 'documents/', link: '서류 발급 안내',
+  },
+  {
+    when: '공진단 · 한방 다이어트',
+    insurance: '보험 적용 안 됨',
+    covers: '비용은 전화로 문의해 주세요',
+    path: 'care/gongjindan/', link: '공진단 안내',
+  },
+];
+---
+<Base {title} {description} breadcrumbs={[{ label: title }]}>
+  <div class="wrap page-body prose">
+    <h1>{title}</h1>
+    <p>어떤 보험이 적용되는지 몰라서 망설여지실 때 먼저 확인해 보세요. 자세한 내용은 각 안내 페이지나 전화로 알려드립니다.</p>
+    <div class="table-scroll">
+      <table class="insurance-table">
+        <thead>
+          <tr><th scope="col">이럴 때</th><th scope="col">적용</th><th scope="col">무엇이 되나요</th></tr>
+        </thead>
+        <tbody>
+          {rows.map(({ when, insurance, covers, path, link }) => (
+            <tr>
+              <th scope="row">{when}</th>
+              <td class="insurance-kind">{insurance}</td>
+              <td>{covers}<br><a class="direction-link" href={sitePath(path)}>{link}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h2>보험 청구 서류가 필요하실 때</h2>
+    <p>보험사마다 원하는 서류가 다릅니다. <a href={sitePath('documents/#claim-docs')}>서류 목록</a>을 보험사 담당자에게 보여 주고 필요한 서류 번호를 알려 주시면 빠르게 준비해 드립니다.</p>
+    <CallBlock showCareLink />
+  </div>
+</Base>

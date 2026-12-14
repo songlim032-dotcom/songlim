@@ -1,3 +1,14 @@
+# Keep local working materials out of the public repository by default.
+/*
+!/.gitignore
+!/README.md
+!/site/
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/deploy.yml
+
 .DS_Store
 node_modules/
 /site/dist/

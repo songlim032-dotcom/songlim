@@ -1,10 +1,10 @@
 import type { APIRoute } from 'astro';
 import { navigation, sitePath } from '../data/clinic';
 
-const paths = ['', ...navigation.flatMap(({ path, children }) => [
+const paths = [...new Set(['', ...navigation.flatMap(({ path, children }) => [
   path,
   ...children.map((child) => child.path).filter((childPath) => !childPath.includes('#')),
-])];
+])])];
 
 export const GET: APIRoute = ({ site }) => {
   const entries = paths.map((path) => {
