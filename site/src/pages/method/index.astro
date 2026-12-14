@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { sitePath } from '../../data/clinic';
+const title = '진료방법';
+const description = '몸 전체의 균형과 체질, 장부의 기능을 살피는 망진·문진·절진 등 한의학의 네 가지 진찰 방법을 설명합니다. 침치료, 부항, 약침, 추나치료, 맞춤형 한약 처방을 안내합니다.';
+---
+<Base {title} {description} breadcrumbs={[{ label: title }]}>
+  <div class="wrap page-body prose">
+    <h1>{title}</h1>
+    <h2 id="exam">진찰 방법</h2>
+    <p>한의원에서는 한의학 고유의 진찰법을 사용하여 환자의 상태를 진단합니다. 이는 단순히 증상만 보는 것이 아니라, 몸 전체의 균형과 체질, 장부 기능의 상태를 종합적으로 파악하기 위한 방식입니다.</p>
+    <p>한의학의 기본 진찰법인 사진(四診法)은 다음 네 가지입니다.</p>
+    <h3>망진(望診) · 눈으로 관찰하기</h3>
+    <p>얼굴빛, 피부, 눈빛, 혀의 상태(설진), 체형 등을 관찰합니다.</p>
+    <p>예를 들어 얼굴이 붉으면 열이 많고, 혀에 설태가 많으면 습담이 쌓였다고 판단합니다.</p>
+    <h3>문진(聞診) · 듣고 냄새 맡기</h3>
+    <p>음성, 호흡 상태, 기침 소리 등을 듣고 땀, 입냄새, 대소변 냄새 등을 통해 내장의 상태를 파악합니다.</p>
+    <h3>문진(問診) · 질문하기</h3>
+    <p>환자의 증상, 식욕, 수면, 소화, 배변, 생리, 정서 상태와 과거 병력, 가족력, 현재 복용 중인 약 등을 자세히 질문합니다.</p>
+    <h3>절진(切診) · 만져보기</h3>
+    <p>대표적인 방법인 맥진은 손목의 맥을 짚어 장부의 상태와 기혈 흐름을 파악하는 방법입니다.</p>
+    <p>복부를 눌러보거나, 몸의 특정 부위를 만져서 통증이나 긴장 상태를 확인합니다.</p>
+
+    <h2 id="treatment">치료 방법</h2>
+    <div class="body-grid split-even">
+      <div>
+        <p>침치료 · 부항 · 약침 · 추나치료 · 한약</p>
+        <ul>
+          <li>체질과 증상에 따라 맞춤형 처방</li>
+          <li>몸 전체의 균형 회복</li>
+          <li>천연 약재로 구성하며 간, 신장 등에 부담이 적은 편</li>
+        </ul>
+        <p><a class="direction-link" href={sitePath('method/herb/')}>송림한의원의 한약 자세히</a></p>
+      </div>
+      <figure class="treatment-herb-photo">
+        <img class="photo content-photo" src={sitePath('img/ginseng.jpg')} alt="나무 상자에 담긴 인삼과 약재" width="756" height="403" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</Base>

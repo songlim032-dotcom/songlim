@@ -1,0 +1,16 @@
+---
+import { sitePath } from '../data/clinic';
+interface Props { items: { label: string; path?: string }[] }
+const { items } = Astro.props;
+const trail = [{ label: '홈', path: '' }, ...items];
+---
+<nav class="wrap breadcrumb secondary" aria-label="이동 경로">
+  <ol>
+    {trail.map(({ label, path }, index) => (
+      <li>
+        {index > 0 && <span aria-hidden="true">›</span>}
+        {path === undefined ? <span aria-current="page">{label}</span> : <a href={sitePath(path)}>{label}</a>}
+      </li>
+    ))}
+  </ol>
+</nav>

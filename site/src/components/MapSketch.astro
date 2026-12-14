@@ -1,0 +1,48 @@
+---
+import { sitePath } from '../data/clinic';
+
+interface Props {
+  wide?: boolean;
+}
+
+const { wide = false } = Astro.props;
+const map = sitePath('img/map.jpg');
+const preview = sitePath('img/map-1344.jpg');
+---
+<figure class:list={['map-sketch', { wide }]}>
+  <a href={map} target="_blank" rel="noopener">
+    <img
+      src={preview}
+      srcset={`${preview} 1344w, ${map} 2688w`}
+      sizes={wide ? '(max-width:1200px) 100vw, 1160px' : '(max-width:860px) 100vw, 560px'}
+      width="2688"
+      height="1512"
+      loading="lazy"
+      decoding="async"
+      alt="송림한의원 오시는 길 약도. 송림로와 송림오거리 사이 건물 5층에 송림한의원이 있고, 주변에 동부시장, 현대시장, 새마을금고, 공영주차장이 있습니다."
+    >
+  </a>
+  <figcaption>약도를 누르면 크게 볼 수 있습니다.</figcaption>
+</figure>
+
+<style>
+  .map-sketch { margin-block: 1.5rem .5rem; }
+  .wide {
+    grid-column: 1 / -1;
+    inline-size: 100%;
+    max-inline-size: 1160px;
+    margin: 0 auto;
+  }
+  a { display: block; }
+  img {
+    inline-size: 100%;
+    block-size: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  figcaption {
+    margin-block-start: .5rem;
+    color: var(--ink-2);
+    font-size: 1rem;
+  }
+</style>

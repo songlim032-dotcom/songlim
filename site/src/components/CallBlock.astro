@@ -1,0 +1,8 @@
+---
+import { clinic, sitePath } from '../data/clinic';
+const { showCareLink = false } = Astro.props;
+---
+<div class:list={['hero-actions', { 'call-block': showCareLink }]}>
+  <a class="button primary hero-call" href={clinic.tel}><span>전화로 예약하기 <strong>{clinic.phone}</strong></span></a>
+  {showCareLink && <a class="direction-link" href={sitePath('care/')}>진료과목 전체 보기</a>}
+</div>

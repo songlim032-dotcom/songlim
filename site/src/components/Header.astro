@@ -1,0 +1,91 @@
+---
+import { clinic, navigation, sitePath } from '../data/clinic';
+const current = Astro.url.pathname;
+const isSection = (path: string) => current.startsWith(sitePath(path));
+const currentPage = (path: string) => current === sitePath(path) ? 'page' : undefined;
+---
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href={sitePath()}><img src={sitePath('img/logo.jpg')} alt="" width="1024" height="1024" loading="lazy">{clinic.name}</a>
+    <nav class="desktop-nav" aria-label="주 메뉴">
+      <ul class="desktop-nav-list">
+        {navigation.map(({ label, path, children }) => (
+          <li class="desktop-nav-item">
+            <a class:list={['nav-link', { 'nav-section': isSection(path) }]} href={sitePath(path)} aria-current={currentPage(path)}>{label}</a>
+            <ul class="desktop-submenu">
+              {children.map((item) => (
+                <li><a class="nav-link" href={sitePath(item.path)} aria-current={currentPage(item.path)}>{item.label}</a></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="header-actions" hidden>
+      <button class="control" id="text-size" type="button" aria-pressed="false">글자 크게</button>
+      <button class="control menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">메뉴</button>
+    </div>
+  </div>
+  <dialog class="mobile-menu" id="mobile-menu" aria-label="메뉴">
+    <div class="wrap">
+      <form method="dialog" class="menu-heading">
+        <button class="control">닫기</button>
+      </form>
+      <nav aria-label="휴대폰 주 메뉴">
+        <ul class="menu-list">
+          {navigation.map(({ label, path, children }) => (
+            <li>
+              <a class:list={['nav-link', { 'nav-section': isSection(path) }]} href={sitePath(path)} aria-current={currentPage(path)}>{label}</a>
+              <ul class="menu-list mobile-submenu">
+                {children.map((item) => (
+                  <li><a class="nav-link" href={sitePath(item.path)} aria-current={currentPage(item.path)}>{item.label}</a></li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </dialog>
+</header>
+
+<script>
+  const items = document.querySelectorAll<HTMLElement>('.desktop-nav-item');
+
+  items.forEach((item) => {
+    item.addEventListener('pointerenter', () => item.removeAttribute('data-dismissed'));
+    item.addEventListener('focusin', (event) => {
+      if (!item.contains(event.relatedTarget as Node | null)) item.removeAttribute('data-dismissed');
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented || document.querySelector('.mobile-menu[open]')) return;
+
+    items.forEach((item) => {
+      const submenu = item.querySelector('.desktop-submenu')!;
+      const { display, visibility } = getComputedStyle(submenu);
+      if (display === 'none' || visibility !== 'visible') return;
+
+      if (submenu.contains(document.activeElement)) {
+        item.querySelector('a')?.focus({ preventScroll: true });
+      }
+      item.setAttribute('data-dismissed', '');
+    });
+  });
+
+  const sectionLinks = document.querySelectorAll<HTMLAnchorElement>('.header nav a[href*="#"]');
+
+  function updateCurrentSection() {
+    sectionLinks.forEach((link) => {
+      if (link.pathname === location.pathname && link.hash === location.hash) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  updateCurrentSection();
+  window.addEventListener('hashchange', updateCurrentSection);
+</script>

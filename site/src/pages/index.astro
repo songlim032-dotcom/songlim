@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import CallBlock from '../components/CallBlock.astro';
+import CareList from '../components/CareList.astro';
+import Hours from '../components/Hours.astro';
+import MapSketch from '../components/MapSketch.astro';
+import { clinic, herbSummary, medicalClinic, sitePath } from '../data/clinic';
+
+const description = '2004년부터 인천 제물포구 송림오거리 국민은행 5층에서 진료해 온 송림한의원입니다. 진료시간과 오시는 길, 침·약침·한약 상담과 교통사고 자동차보험 등 진료과목을 안내합니다. (옛 인천 동구 송림동)';
+const structuredData = { ...medicalClinic, image: new URL(medicalClinic.image, Astro.site).href };
+---
+<Base title="친절하게 설명하고 꼼꼼하게 치료합니다" {description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <section class="wrap hero body-grid split-wide" id="top">
+    <div class="hero-copy">
+      <h1>친절하게 설명하고<br>꼼꼼하게 치료합니다</h1>
+      <p class="secondary hero-location">{clinic.addressLine}<br>{clinic.landmark} · 2004년부터 진료하고 있습니다</p>
+      <CallBlock />
+      <p class="secondary reservation-note">예약하시면 더 빨리 진료 받으실 수 있습니다.</p>
+    </div>
+    <img class="photo hero-photo" src={sitePath('img/entrance.jpg')} alt={'송림한의원 입구. 간판과 "친절하게 설명하고, 꼼꼼하게 치료합니다" 문구'} width="720" height="405" loading="eager" fetchpriority="high">
+  </section>
+
+  <section class="section visit">
+    <div class="wrap body-grid split-even">
+      <Hours />
+      <section class="directions">
+        <h2>오시는 길</h2>
+        <address>{clinic.addressLine}<br>{clinic.landmark}</address>
+        <p>{clinic.transit}</p>
+        <p>농협 앞 공영 주차장 주차권 · 건물 지하 주차장</p>
+        <MapSketch />
+        <a class="direction-link" href={sitePath('visit/')}>오시는 길 자세히</a>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" id="care">
+    <div class="wrap">
+      <h2>이런 일로 찾아오십니다</h2>
+      <CareList />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap body-grid split-even doctor-intro">
+      <div>
+        <h2>{clinic.doctor} 원장</h2>
+        <p class="secondary doctor-role">경희대학원 한의학과 침구학 박사 · 1994년 한의사 면허 취득</p>
+        <a class="direction-link" href={sitePath('about/')}>원장 소개 보기</a>
+      </div>
+      <img class="photo doctor-intro-photo" src={sitePath('img/doctor.jpg')} alt="박정환 원장" width="416" height="625" loading="lazy">
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap body-grid split-even herb-grid">
+      <figure class="herb-photo">
+        <img src={sitePath('img/room-herb-crop.jpg')} alt="조제실·탕전실 입구와 약장" width="320" height="180" loading="lazy">
+      </figure>
+      <div class="herb-copy">
+        <h2>원장이 직접 처방하고 조제하는 한약</h2>
+        {herbSummary.map((paragraph) => <p>{paragraph}</p>)}
+        <a class="direction-link" href={sitePath('method/herb/')}>송림의 한약 자세히</a>
+      </div>
+    </div>
+  </section>
+</Base>

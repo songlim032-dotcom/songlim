@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Hours from '../components/Hours.astro';
+import MapSketch from '../components/MapSketch.astro';
+import { clinic, medicalClinic } from '../data/clinic';
+const title = '진료시간과 오시는 길';
+const description = `송림한의원은 인천 제물포구 송림로 96 503호, 송림오거리 국민은행 5층에 있습니다. 진료시간과 점심시간, 도원역에서 오시는 길, 주차를 안내합니다. 전화 ${clinic.phone}. (옛 인천 동구 송림동)`;
+---
+<Base {title} {description} breadcrumbs={[{ label: title }]}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(medicalClinic)} />
+  <div class="wrap page-heading"><h1>{title}</h1></div>
+  <div class="section visit">
+    <div class="wrap body-grid split-even">
+      <Hours headingId="hours" />
+      <section class="directions">
+        <h2 id="directions">오시는 길</h2>
+        <address>{clinic.addressLine}<br>{clinic.landmark} (송림메디칼센터)</address>
+        <p class="secondary">옛 주소: 인천 동구 송림동</p>
+        <p>{clinic.transit}</p>
+        <h3 id="parking">주차장 이용 안내</h3>
+        {clinic.parking.map((paragraph) => <p>{paragraph}</p>)}
+        <div class="map-links">
+          {clinic.maps.map(({ label, url }) => (
+            <a class="button" href={url} target="_blank" rel="noopener">{label}</a>
+          ))}
+        </div>
+        <a class="visit-phone" href={clinic.tel}>{clinic.phone}</a>
+      </section>
+      <MapSketch wide />
+    </div>
+  </div>
+</Base>

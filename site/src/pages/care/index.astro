@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import CareList from '../../components/CareList.astro';
+const title = '진료과목';
+const description = '송림한의원에서 진료하는 통증 클리닉과 내과 클리닉을 안내합니다. 교통사고 자동차 보험, 한약 건강보험과 실손보험 청구, 공진단, 한방 다이어트도 확인하실 수 있습니다.';
+---
+<Base {title} {description} breadcrumbs={[{ label: title }]}>
+  <div class="wrap page-body">
+    <h1>{title}</h1>
+    <CareList heading="h2" />
+  </div>
+</Base>

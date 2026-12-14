@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { clinic, sitePath } from '../data/clinic';
+const title = '한의원 소개';
+const description = '송림한의원 박정환 원장의 학력과 경력, 담당 분야인 침·약침·한약 상담을 안내합니다. 접수실과 치료실, 조제/탕전실, 특수치료실을 사진으로 보실 수 있습니다.';
+const facilities = [
+  { label: '접수실', file: 'reception-wide.jpg', width: 720, height: 405 },
+  { label: '치료실', file: 'room-treat.jpg', width: 618, height: 618 },
+  { label: '조제/탕전실', file: 'room-herb-crop.jpg', width: 320, height: 180, alt: '조제실·탕전실 입구와 약장' },
+  { label: '특수치료실', file: 'room-special.jpg', width: 618, height: 618 },
+];
+---
+<Base {title} {description} breadcrumbs={[{ label: title }]}>
+  <div class="wrap page-body">
+    <h1>{title}</h1>
+    <section class="about-section" aria-labelledby="doctor">
+      <h2 id="doctor">의료진 안내</h2>
+      <div class="body-grid split-wide">
+        <div>
+          <h3>{clinic.doctor} 원장 (한의사)</h3>
+          <p class="secondary doctor-role">담당 분야 · 침, 약침, 한약 상담</p>
+          <dl class="credentials">
+            <div class="credential"><dt>1994</dt><dd>한의사 면허 취득</dd></div>
+            <div class="credential"><dt>학력</dt><dd><span>경희대학교 한의학과 졸업</span><span>경희대학원 한의학과 침구학 박사</span></dd></div>
+            <div class="credential"><dt>경력</dt><dd><span>전 나라한의원 통증클리닉 과장</span><span>전 예일한의원 부원장</span><span>전 다나한의원 원장</span></dd></div>
+            <div class="credential"><dt>2004</dt><dd>{clinic.name}</dd></div>
+          </dl>
+        </div>
+        <img class="photo doctor-photo" src={sitePath('img/doctor.jpg')} alt="박정환 원장" width="416" height="625" loading="lazy">
+      </div>
+    </section>
+  </div>
+  <section class="section">
+    <div class="wrap">
+      <h2 id="facilities">내부시설</h2>
+      <div class="body-grid split-even facilities">
+        {facilities.map(({ label, file, width, height, alt }) => (
+          <figure class:list={[{ 'facility-herb': file === 'room-herb-crop.jpg' }]}>
+            <img class="photo facility-photo" src={sitePath(`img/${file}`)} alt={alt ?? `송림한의원 ${label}`} {width} {height} loading="lazy">
+            <figcaption class="secondary">{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

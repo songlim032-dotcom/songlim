@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { sitePath } from '../../data/clinic';
+const title = '송림한의원의 한약';
+const description = '송림한의원에서는 30여 년간의 임상 경험을 바탕으로 원장이 직접 한약을 처방하고 조제합니다. 식약처 GMP 인증을 받은 한약재를 사용하며 탕전실까지 원장이 관리합니다.';
+---
+<Base {title} {description} breadcrumbs={[{ label: '진료방법', path: 'method/' }, { label: title }]}>
+  <div class="wrap page-body prose">
+    <h1>{title}</h1>
+    <h2>송림한의원의 한약은 특별합니다</h2>
+    <figure class="body-grid split-even">
+      <img class="photo content-photo" src={sitePath('img/herb-pot.jpg')} alt="한지로 봉한 약탕기" width="683" height="683" loading="lazy">
+      <img class="photo content-photo" src={sitePath('img/herb-packs.jpg')} alt="한지에 싼 한약재 약첩" width="673" height="683" loading="lazy">
+    </figure>
+    <p>30여 년간의 풍부한 임상 경험을 바탕으로, 원장이 직접 처방하고 조제하는 정성 가득한 한약입니다. 모든 과정은 원장의 세심한 손길 아래 이뤄지며, 탕전실까지 철저히 책임 관리합니다.</p>
+    <p>식약처 GMP 인증을 받은 엄선된 한약재만을 사용하여, 안전하고 믿을 수 있습니다. 또한 전통 방식 그대로 정성을 담아 달여낸 한약은 약재 본연의 향과 깊은 맛이 살아 있습니다.</p>
+    <p>무엇보다 약맛이 순하고 부드러워, 남녀노소 누구나 부담 없이 편안하게 복용하실 수 있습니다.</p>
+    <figure class="herb-photo">
+      <img src={sitePath('img/room-herb-crop.jpg')} alt="조제실·탕전실 입구와 약장" width="320" height="180" loading="lazy">
+    </figure>
+  </div>
+</Base>

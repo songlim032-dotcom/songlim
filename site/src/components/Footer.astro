@@ -1,0 +1,14 @@
+---
+import { clinic, hoursSummary, navigation, sitePath } from '../data/clinic';
+---
+<footer class="footer">
+  <div class="wrap">
+    <p>{clinic.name} · 대표원장 {clinic.doctor}</p>
+    <address>{clinic.addressLine}<br>{clinic.landmark}</address>
+    <p>전화 <a href={clinic.tel}>{clinic.phone}</a> · 팩스 {clinic.fax}</p>
+    <p>{hoursSummary}</p>
+    <nav class="footer-nav" aria-label="바닥글 메뉴">
+      {navigation.map(({ label, path }) => <a href={sitePath(path)}>{label}</a>)}
+    </nav>
+  </div>
+</footer>
