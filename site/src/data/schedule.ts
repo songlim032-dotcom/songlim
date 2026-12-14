@@ -20,7 +20,7 @@ export const lunch = '점심시간 오후 1시 – 2시';
 
 // 공지와 공휴일은 site/notices.json에서 고친다(파일 안 "_안내" 참고).
 type Holiday = { name: string; dates: string[]; major?: boolean };
-type ManualNotice = { title: string; body?: string; from: string; to: string; closed?: string[] };
+type ManualNotice = { title: string; body?: string; from: string; to: string; closed?: string[]; open?: string[]; top?: boolean };
 export const holidays: Holiday[] = data.holidays;
 export const notices: ManualNotice[] = data.notices;
 
@@ -36,6 +36,10 @@ export function checkNoticesFile() {
     if (!isDate(notice.from)) errors.push(`${where}: from 날짜를 2026-12-24 형식으로 써 주세요 (지금: ${notice.from})`);
     if (!isDate(notice.to)) errors.push(`${where}: to 날짜를 2026-12-24 형식으로 써 주세요 (지금: ${notice.to})`);
     if (isDate(notice.from) && isDate(notice.to) && notice.from > notice.to) errors.push(`${where}: from이 to보다 늦습니다`);
+    if (notice.top !== undefined && typeof notice.top !== 'boolean') errors.push(`${where}: top은 true 또는 false로 써 주세요`);
+    (notice.open ?? []).forEach((date) => {
+      if (!isDate(date)) errors.push(`${where}: open 날짜를 2026-12-24 형식으로 써 주세요 (지금: ${date})`);
+    });
     (notice.closed ?? []).forEach((date) => {
       if (!isDate(date)) errors.push(`${where}: closed 날짜를 2026-12-24 형식으로 써 주세요 (지금: ${date})`);
     });
@@ -51,7 +55,7 @@ export function checkNoticesFile() {
   if (errors.length) throw new Error(`site/notices.json을 고쳐 주세요:\n- ${errors.join('\n- ')}`);
 }
 
-export type Notice = { title: string; body?: string; from: string; to: string };
+export type Notice = { title: string; body?: string; from: string; to: string; top?: boolean };
 
 const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
 function parse(date: string) {
@@ -74,16 +78,24 @@ export const closedDates: Record<string, string> = {};
 for (const { name, dates } of holidays) {
   for (const date of dates) closedDates[date] = `${name}${hasBatchim(name) ? '이라' : '라'} 쉽니다`;
 }
-for (const { title, closed = [] } of notices) for (const date of closed) closedDates[date] ??= '휴진합니다';
+for (const { closed = [] } of notices) for (const date of closed) closedDates[date] ??= '휴진합니다';
+// 공휴일이라도 진료하는 날(공지의 open)은 쉬는 날에서 뺀다.
+const openDates = new Set(notices.flatMap(({ open = [] }) => open));
+for (const date of openDates) delete closedDates[date];
 
-const noticedClosed = new Set(notices.flatMap(({ closed = [] }) => closed));
+// 직접 쓴 공지의 휴진 기간(첫 휴진일~마지막 휴진일) 안에 든 공휴일은 따로 알리지 않는다.
+const noticedRanges = notices
+  .filter(({ closed = [] }) => closed.length > 0)
+  .map(({ closed = [] }) => [...closed].sort())
+  .map((dates) => [dates[0], dates[dates.length - 1]]);
+const covered = (date: string) => noticedRanges.some(([first, last]) => first <= date && date <= last);
 
 /** 직접 쓴 공지 + 공휴일 자동 공지(직접 쓴 공지가 이미 휴진으로 알린 공휴일은 뺀다). 일요일만 걸친 공휴일은 원래 쉬는 날이라 알리지 않는다. */
 export const allNotices: Notice[] = [
   ...notices,
   ...holidays
-    .filter(({ dates }) => !dates.every((date) => noticedClosed.has(date)))
-    .map(({ name, dates, major }) => ({ name, dates: dates.filter((date) => parse(date).getUTCDay() !== 0), major }))
+    .filter(({ dates }) => !dates.every(covered))
+    .map(({ name, dates, major }) => ({ name, dates: dates.filter((date) => parse(date).getUTCDay() !== 0 && !openDates.has(date)), major }))
     .filter(({ dates }) => dates.length > 0)
     .map(({ name, dates, major }) => {
       const first = dates[0];
@@ -92,7 +104,7 @@ export const allNotices: Notice[] = [
       return {
         title: `${name}에는 쉽니다`,
         body: `${when} 휴진합니다.`,
-        from: shift(first, major ? -14 : -7),
+        from: shift(first, major ? -10 : -7),
         to: last,
       };
     }),

@@ -4,10 +4,12 @@ import { sitePath } from '../../data/clinic';
 const description = '기능성 소화불량, 알레르기 비염, 허리 디스크, 뇌혈관질환 후유증, 생리통, 안면마비는 건강보험이 적용되는 한약 처방이 가능하며, 약제비는 실손의료보험으로 청구하실 수 있습니다.';
 ---
 <CarePage slug="herb-insurance" {description}>
-  <figure class="herb-bowl-photo">
-    <img class="photo content-photo" src={sitePath('img/herb-bowl.jpg')} alt="탕약 한 그릇과 약재" width="1082" height="1082" loading="lazy">
-  </figure>
-  <ul>
+  <div class="summary">
+    <p><strong>아래 6가지 질환은 건강보험이 적용되는 한약을 처방받으실 수 있습니다.</strong></p>
+    <p>약제비는 가입하신 실손의료보험으로 청구하실 수 있습니다.</p>
+  </div>
+  <h2>건강보험 한약 대상 질환</h2>
+  <ul class="ins-list">
     <li>기능성 소화불량</li>
     <li>알레르기 비염</li>
     <li>허리 디스크</li>
@@ -15,5 +17,8 @@ const description = '기능성 소화불량, 알레르기 비염, 허리 디스�
     <li>생리통</li>
     <li>안면마비(구안와사)</li>
   </ul>
-  <p>위의 6가지 질환에 대해서는 건강보험이 적용되는 한약 처방이 가능하며, 약제비는 보유하신 실손의료보험으로 청구하실 수 있습니다.</p>
+  <p><a href={sitePath('documents/')}>실손보험 청구 서류 안내</a></p>
+  <figure class="herb-bowl-photo">
+    <img class="photo content-photo" src={sitePath('img/herb-bowl.jpg')} alt="탕약 한 그릇과 약재" width="1082" height="1082" loading="lazy">
+  </figure>
 </CarePage>

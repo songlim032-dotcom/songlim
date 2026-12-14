@@ -39,7 +39,7 @@ const ogImage = new URL(sitePath('img/entrance.jpg'), Astro.site);
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     <Header />
     <main id="main" tabindex="-1">
-      <Notices />
+      <Notices placement="top" />
       {breadcrumbs.length > 0 && <Breadcrumb items={breadcrumbs} />}
       <slot />
     </main>

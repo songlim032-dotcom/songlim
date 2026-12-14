@@ -25,7 +25,8 @@ export const clinic = {
   transit: '1호선 도원역 2번 출구에서 약 885m',
   parking: [
     '농협 앞 공영 주차장을 이용하시면 주차권을 드립니다.',
-    '건물 지하 주차장을 이용하실 수 있습니다.',
+    '건물 지하 주차장은 2시간 무료입니다. 시간대에 따라 혼잡할 수 있으니 시간을 여유 있게 잡아 주세요.',
+    '건물 엘리베이터로 5층에 올라오시면 됩니다.',
   ],
   maps: [
     { label: '네이버 지도에서 보기', url: naverPlaceUrl },
@@ -52,7 +53,7 @@ export const care = [
     detail: '자동차보험 진료기관. 진료, 침, 약침, 부항, 한약 치료까지 자동차 보험으로 받으실 수 있습니다.',
   },
   {
-    slug: 'herb-insurance', name: '한약 건강보험', title: '한약 건강보험 · 실손보험 청구', path: 'care/herb-insurance/',
+    slug: 'herb-insurance', name: '한약 건강보험', title: '한약 건강보험과 실손보험 청구', path: 'care/herb-insurance/',
     symptom: '한약도 보험이 되는지 궁금할 때',
     detail: '기능성 소화불량 · 알레르기 비염 · 허리 디스크 · 뇌혈관질환 후유증 · 생리통 · 안면마비. 건강보험 한약 처방과 실손보험 청구가 됩니다',
   },
@@ -94,6 +95,7 @@ export const navigation = [
       { label: '진료시간', path: 'visit/#hours' },
       { label: '오시는 길', path: 'visit/#directions' },
       { label: '주차 안내', path: 'visit/#parking' },
+      { label: '자주 묻는 질문', path: 'faq/' },
     ],
   },
   {

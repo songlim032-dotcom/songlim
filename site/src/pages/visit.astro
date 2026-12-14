@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hours from '../components/Hours.astro';
 import MapSketch from '../components/MapSketch.astro';
-import { clinic, medicalClinic } from '../data/clinic';
+import { clinic, medicalClinic, sitePath } from '../data/clinic';
 const title = '진료시간과 오시는 길';
 const description = `송림한의원은 인천 제물포구 송림로 96 503호, 송림오거리 국민은행 5층에 있습니다. 진료시간과 점심시간, 도원역에서 오시는 길, 주차를 안내합니다. 전화 ${clinic.phone}. (옛 인천 동구 송림동)`;
 ---
@@ -25,6 +25,7 @@ const description = `송림한의원은 인천 제물포구 송림로 96 503호,
           ))}
         </div>
         <a class="visit-phone" href={clinic.tel}>{clinic.phone}</a>
+        <a class="direction-link faq-link" href={sitePath('faq/')}>처음 오시나요? 자주 묻는 질문 보기</a>
       </section>
       <MapSketch wide />
     </div>

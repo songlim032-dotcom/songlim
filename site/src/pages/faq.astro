@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import CallBlock from '../components/CallBlock.astro';
+import { faq } from '../data/faq';
+const title = '자주 묻는 질문';
+const description = '송림한의원에 처음 오시는 분들이 자주 묻는 질문입니다. 예약 없이 방문, 준비물, 엘리베이터와 주차, 치료시간, 침 치료 통증, 한약 조제 기간과 택배, 다른 병원 치료와 함께 받는 한방치료를 안내합니다.';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Base {title} {description} breadcrumbs={[{ label: '진료시간·오시는 길', path: 'visit/' }, { label: title }]}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <div class="wrap page-body prose">
+    <h1>{title}</h1>
+    <dl class="faq">
+      {faq.map(({ q, a }) => (
+        <div class="faq-item">
+          <dt>{q}</dt>
+          <dd>{a}</dd>
+        </div>
+      ))}
+    </dl>
+    <CallBlock />
+  </div>
+</Base>

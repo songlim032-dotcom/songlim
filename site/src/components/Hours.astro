@@ -1,5 +1,6 @@
 ---
 import { hours, lunch } from '../data/clinic';
+import Notices from './Notices.astro';
 
 interface Props {
   headingId?: string;
@@ -9,6 +10,7 @@ const { headingId = 'hours-title' } = Astro.props;
 <section class="now" aria-labelledby={headingId}>
   <h2 id={headingId}>진료시간</h2>
   <p class="today-status" data-today-status>일요일과 공휴일에는 쉽니다.</p>
+  <Notices placement="hours" />
   <table aria-labelledby={headingId}>
     <tbody>
       {hours.map(({ day, label, closes }) => (

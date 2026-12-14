@@ -28,9 +28,10 @@ const structuredData = { ...medicalClinic, image: new URL(medicalClinic.image, A
         <h2>오시는 길</h2>
         <address>{clinic.addressLine}<br>{clinic.landmark}</address>
         <p>{clinic.transit}</p>
-        <p>농협 앞 공영 주차장 주차권 · 건물 지하 주차장</p>
+        <p>농협 앞 공영 주차장 주차권 · 건물 지하 주차장 2시간 무료</p>
         <MapSketch />
-        <a class="direction-link" href={sitePath('visit/')}>오시는 길 자세히</a>
+        <a class="direction-link block-link" href={sitePath('visit/')}>오시는 길 자세히</a>
+        <a class="direction-link block-link" href={sitePath('faq/')}>처음 오시나요? 자주 묻는 질문</a>
       </section>
     </div>
   </section>

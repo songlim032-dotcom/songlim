@@ -36,7 +36,7 @@ h1, h2 { font-family: var(--heading); font-synthesis: none; }
 h1 { font-size: 2.875rem; line-height: 1.35; }
 h2 { font-size: 2.125rem; line-height: 1.4; }
 h3 { font-size: 1.375rem; line-height: 1.5; }
-main :is(h2, h3)[id] { scroll-margin-top: 2rem; }
+main :is(h2, h3)[id] { scroll-margin-top: 7rem; }
 a { color: var(--pine); }
 button { color: inherit; font: inherit; cursor: pointer; }
 img { display: block; max-inline-size: 100%; }
@@ -72,7 +72,13 @@ img { display: block; max-inline-size: 100%; }
   transform: translateY(calc(-100% - 1rem));
 }
 .skip-link:focus { transform: none; }
-.header { background: var(--pine-ink); border-block-end: 1px solid var(--line); }
+.header {
+  position: sticky;
+  z-index: 3;
+  inset-block-start: 0;
+  background: var(--pine-ink);
+  border-block-end: 1px solid var(--line);
+}
 .header-inner {
   display: flex;
   flex-wrap: wrap;
@@ -455,36 +461,72 @@ address { font-style: normal; }
   gap: .25rem 1rem;
   align-items: baseline;
   padding-block: 1rem;
-  border-inline-start: 4px solid var(--holiday);
+  border-inline-start: 4px solid var(--pine);
   padding-inline-start: 1rem;
 }
 .notice[hidden] { display: none; }
 .notice + .notice:not([hidden]) { border-block-start: 1px solid var(--line); }
-.notice strong { font-weight: 600; color: var(--holiday); }
+.notice strong { font-weight: 600; }
 .notice span { color: var(--ink); }
 
-.table-scroll { margin-block-start: 2rem; overflow-x: auto; }
-.insurance-table { inline-size: 100%; border-collapse: collapse; }
-.insurance-table :is(th, td) {
-  padding: 1rem .75rem;
-  text-align: start;
-  vertical-align: top;
-  border-block-end: 1px solid var(--line);
-}
-.insurance-table thead th {
-  color: var(--ink-2);
-  font-size: 1rem;
-  font-weight: 500;
-  border-block-end-color: var(--ink-2);
-}
-.insurance-table tbody th { inline-size: 36%; font-weight: 600; }
-.insurance-kind { inline-size: 9em; color: var(--pine); font-weight: 600; }
-.insurance-table .direction-link { display: inline-block; margin-block-start: .5rem; }
 .care-insurance-link { margin-block-start: 2rem; }
-@media (max-width: 640px) {
-  .insurance-table thead { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
-  .insurance-table :is(tr, th, td) { display: block; inline-size: auto; }
-  .insurance-table tbody tr { padding-block: 1.25rem; border-block-end: 1px solid var(--line); }
-  .insurance-table tbody :is(th, td) { inline-size: auto; padding: 0; border: 0; }
-  .insurance-table .insurance-kind { margin-block: .25rem .5rem; }
+
+.faq { margin-block: 2rem 3rem; max-inline-size: 40rem; }
+.faq-item { padding-block: 1.5rem; border-block-end: 1px solid var(--line); }
+.faq-item:first-child { border-block-start: 1px solid var(--line); }
+.faq dt { font-size: 1.25rem; font-weight: 600; line-height: 1.5; }
+.faq dd { margin: .5rem 0 0; }
+.faq-link { margin-block-start: 1rem; }
+.block-link { display: flex; inline-size: fit-content; }
+
+/* 보험·서류 안내: 답을 먼저, 짧게 */
+.lead { margin-block-start: 1rem; font-size: 1.25rem; color: var(--ink-2); }
+.summary {
+  margin-block-start: 2rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--paper-2);
+  border-inline-start: 4px solid var(--pine);
+  border-radius: 4px;
+  max-inline-size: 40rem;
+  font-size: 1.25rem;
 }
+.summary > * + * { margin-block-start: .75rem; }
+.summary ul { padding-inline-start: 1.25em; }
+.summary li + li { margin-block-start: .5rem; }
+.prose .summary p, .prose .summary ul { margin-block-start: 0; }
+.prose .summary > * + * { margin-block-start: .75rem; }
+.ins-cases { margin-block: 2.5rem 3rem; display: grid; gap: 0; max-inline-size: 44rem; }
+.ins-case { padding-block: 2rem; border-block-start: 1px solid var(--line); }
+.ins-case:last-child { border-block-end: 1px solid var(--line); }
+.ins-case h2 { font-size: 1.625rem; }
+.ins-case > * + * { margin-block-start: .5rem; }
+.ins-answer { font-size: 1.25rem; font-weight: 600; color: var(--pine); }
+.ins-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: 0;
+  list-style: none;
+}
+.prose .ins-list { padding: 0; }
+.ins-list li {
+  padding: .25rem .875rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+}
+.prose .ins-list li + li { margin-block-start: 0; }
+.doc-list li { font-size: 1.25rem; }
+
+.notices-hours {
+  margin-block-start: 1rem;
+  background: none;
+  border: 0;
+}
+.notices-hours .notice {
+  flex-direction: column;
+  gap: .25rem;
+  padding: .875rem 1rem;
+  background: var(--paper-2);
+}
+.notices-hours .notice + .notice:not([hidden]) { margin-block-start: .5rem; border-block-start: 0; }

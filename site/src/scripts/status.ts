@@ -48,14 +48,13 @@ export function todayStatus() {
 
 export function showNotices() {
   const { date } = seoulNow();
-  let shown = 0;
   document.querySelectorAll<HTMLElement>('.notice[data-from]').forEach((notice) => {
     const active = notice.dataset.from! <= date && date <= notice.dataset.to!;
     notice.hidden = !active;
-    if (active) shown++;
   });
-  const box = document.querySelector<HTMLElement>('[data-notices]');
-  if (box) box.hidden = shown === 0;
+  document.querySelectorAll<HTMLElement>('[data-notices]').forEach((box) => {
+    box.hidden = !box.querySelector('.notice:not([hidden])');
+  });
 }
 
 export function markToday() {

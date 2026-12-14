@@ -1,15 +1,20 @@
 ---
 import { allNotices, checkNoticesFile } from '../data/schedule';
 
-checkNoticesFile();
+interface Props {
+  /** top: 모든 페이지 맨 위 띠("top": true인 공지만). hours: 진료시간 상자 안(모든 공지). */
+  placement: 'top' | 'hours';
+}
+const { placement } = Astro.props;
+if (placement === 'top') checkNoticesFile();
 
 // 빌드 시점에 이미 끝난 공지는 뺀다. 지금 보여 줄지는 방문 날짜로 브라우저가 정한다.
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
-const upcoming = allNotices.filter(({ to }) => to >= today);
+const upcoming = allNotices.filter(({ to, top }) => to >= today && (placement === 'hours' || top));
 ---
 {upcoming.length > 0 && (
-  <section class="notices" aria-label="공지" data-notices hidden>
-    <div class="wrap">
+  <section class:list={['notices', `notices-${placement}`]} aria-label="진료 일정 공지" data-notices hidden>
+    <div class:list={{ wrap: placement === 'top' }}>
       {upcoming.map(({ title, body, from, to }) => (
         <div class="notice" data-from={from} data-to={to} hidden>
           <strong>{title}</strong>
