@@ -53,7 +53,20 @@ const currentPage = (path: string) => current === sitePath(path) ? 'page' : unde
   const items = document.querySelectorAll<HTMLElement>('.desktop-nav-item');
 
   items.forEach((item) => {
-    item.addEventListener('pointerenter', () => item.removeAttribute('data-dismissed'));
+    // 다른 메뉴로 옮기면 이전 하위 메뉴는 닫힘 지연 없이 바로 닫는다(겹쳐 보이지 않게).
+    item.addEventListener('pointerenter', () => {
+      items.forEach((other) => {
+        if (other !== item) other.setAttribute('data-dismissed', '');
+      });
+      item.removeAttribute('data-dismissed');
+    });
+    // 하위 메뉴 링크를 누르면(같은 페이지 안 이동 포함) 그 하위 메뉴를 닫는다.
+    item.querySelectorAll<HTMLAnchorElement>('.desktop-submenu a').forEach((link) => {
+      link.addEventListener('click', () => {
+        item.setAttribute('data-dismissed', '');
+        link.blur();
+      });
+    });
     item.addEventListener('focusin', (event) => {
       if (!item.contains(event.relatedTarget as Node | null)) item.removeAttribute('data-dismissed');
     });
