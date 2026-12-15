@@ -26,7 +26,7 @@ const facilities = [
             <div class="credential"><dt>2017~현재</dt><dd>{clinic.name}</dd></div>
           </dl>
         </div>
-        <img class="photo doctor-photo" src={sitePath('img/doctor.jpg')} alt="박정환 원장" width="416" height="625" loading="lazy">
+        <img class="photo doctor-photo" {...clinic.doctorPhoto} alt={clinic.doctor + ' 원장'}>
       </div>
     </section>
   </div>

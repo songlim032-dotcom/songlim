@@ -10,6 +10,7 @@ const kakaoPlaceUrl = 'https://place.map.kakao.com/9159967';
 export const clinic = {
   name: '송림한의원',
   doctor: '박정환',
+  doctorPhoto: { src: sitePath('img/doctor-hero.jpg'), width: 1122, height: 1402 },
   phone: '032-762-3025',
   fax: '032-762-3026',
   tel: 'tel:0327623025',

@@ -21,7 +21,7 @@ const structuredData = { ...medicalClinic, image: new URL(medicalClinic.image, A
         <p class="secondary">경희대학원 한의학과 침구학 박사</p>
         <a class="more" href={sitePath('about/#doctor')}>원장 소개 보기</a>
       </div>
-      <img class="hero-portrait" src={sitePath('img/doctor-hero.jpg')} alt={clinic.doctor + ' 원장'} width="1122" height="1402" fetchpriority="high">
+      <img class="hero-portrait" {...clinic.doctorPhoto} alt={clinic.doctor + ' 원장'} fetchpriority="high">
     </div>
   </section>
 
