@@ -87,7 +87,7 @@ const currentPage = (path: string) => current === sitePath(path) ? 'page' : unde
     });
   });
 
-  const sectionLinks = document.querySelectorAll<HTMLAnchorElement>('.header nav a[href*="#"]');
+  const sectionLinks = document.querySelectorAll<HTMLAnchorElement>('.header nav a[href*="#"], .section-nav a[href*="#"]');
 
   function updateCurrentSection() {
     sectionLinks.forEach((link) => {

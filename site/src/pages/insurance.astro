@@ -27,8 +27,7 @@ const cases = [
 ];
 ---
 <Base {title} {description} breadcrumbs={[{ label: title }]}>
-  <div class="wrap page-body">
-    <h1>{title}</h1>
+  <div class="wrap page-body insurance">
     <p class="lead">어떤 보험이 되는지 몰라 망설여지실 때 먼저 확인해 보세요.</p>
     <div class="ins-cases">
       {cases.map(({ q, a, list, more, path, link }) => (
@@ -37,7 +36,7 @@ const cases = [
           <p class="ins-answer">{a}</p>
           {list && <ul class="ins-list">{list.map((item) => <li>{item}</li>)}</ul>}
           <p>{more}</p>
-          <a class="direction-link" href={sitePath(path)}>{link}</a>
+          <a class="more" href={sitePath(path)}>{link}</a>
         </section>
       ))}
     </div>

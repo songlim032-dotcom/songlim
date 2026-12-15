@@ -13,15 +13,14 @@ const structuredData = {
 <Base {title} {description} breadcrumbs={[{ label: '진료시간·오시는 길', path: 'visit/' }, { label: title }]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <div class="wrap page-body prose">
-    <h1>{title}</h1>
-    <dl class="faq">
-      {faq.map(({ q, a }) => (
-        <div class="faq-item">
-          <dt>{q}</dt>
-          <dd>{a}</dd>
-        </div>
+    <div class="faq">
+      {faq.map(({ q, a }, index) => (
+        <details class="faq-item" open={index === 0}>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
       ))}
-    </dl>
+    </div>
     <CallBlock />
   </div>
 </Base>

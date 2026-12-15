@@ -1,7 +1,7 @@
 ---
 import Base from './Base.astro';
 import CallBlock from '../components/CallBlock.astro';
-import { care, sitePath } from '../data/clinic';
+import { care } from '../data/clinic';
 
 interface Props { slug: string; description: string }
 const { slug, description } = Astro.props;
@@ -11,16 +11,10 @@ const breadcrumbs = [{ label: '진료과목', path: 'care/' }, { label: title }]
 ---
 <Base {title} {description} {breadcrumbs}>
   <div class="wrap page-body prose">
-    <h1>{title}</h1>
-    <slot />
+    <article class:list={['care-article', { 'clinical-list': ['pain', 'internal', 'gongjindan'].includes(slug) }]}>
+      <p class="eyebrow">{current.symptom}</p>
+      <slot />
+    </article>
     <CallBlock showCareLink />
-    <nav class="related" aria-labelledby="related-title">
-      <h2 id="related-title">다른 진료과목</h2>
-      <ul>
-        {care.filter((item) => item !== current).map((item) => (
-          <li><a class="direction-link" href={sitePath(item.path)}>{item.name}</a></li>
-        ))}
-      </ul>
-    </nav>
   </div>
 </Base>

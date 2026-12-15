@@ -8,8 +8,7 @@ const description = `송림한의원은 인천 제물포구 송림로 96 503호,
 ---
 <Base {title} {description} breadcrumbs={[{ label: title }]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(medicalClinic)} />
-  <div class="wrap page-heading"><h1>{title}</h1></div>
-  <div class="section visit">
+  <div class="page-body visit-info">
     <div class="wrap body-grid split-even">
       <Hours headingId="hours" />
       <section class="directions">
@@ -24,7 +23,7 @@ const description = `송림한의원은 인천 제물포구 송림로 96 503호,
             <a class="button" href={url} target="_blank" rel="noopener">{label}</a>
           ))}
         </div>
-        <a class="visit-phone" href={clinic.tel}>{clinic.phone}</a>
+        <a class="visit-phone" href={clinic.tel}>전화 예약 · {clinic.phone}</a>
         <a class="direction-link faq-link" href={sitePath('faq/')}>처음 오시나요? 자주 묻는 질문 보기</a>
       </section>
       <MapSketch wide />

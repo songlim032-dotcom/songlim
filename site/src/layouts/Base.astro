@@ -4,7 +4,7 @@ import { clinic, sitePath } from '../data/clinic';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
-import Breadcrumb from '../components/Breadcrumb.astro';
+import PageHeading from '../components/PageHeading.astro';
 import Notices from '../components/Notices.astro';
 
 interface Props {
@@ -40,7 +40,7 @@ const ogImage = new URL(sitePath('img/entrance.jpg'), Astro.site);
     <Header />
     <main id="main" tabindex="-1">
       <Notices placement="top" />
-      {breadcrumbs.length > 0 && <Breadcrumb items={breadcrumbs} />}
+      {breadcrumbs.length > 0 && <PageHeading {title} {breadcrumbs} />}
       <slot />
     </main>
     <Footer />

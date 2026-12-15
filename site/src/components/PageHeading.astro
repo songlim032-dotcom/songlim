@@ -1,0 +1,41 @@
+---
+import Breadcrumb from './Breadcrumb.astro';
+import { navigation, sitePath } from '../data/clinic';
+
+interface Props {
+  title: string;
+  breadcrumbs: { label: string; path?: string }[];
+}
+const { title, breadcrumbs } = Astro.props;
+const current = Astro.url.pathname;
+const group = navigation.find(({ path, children }) =>
+  current === sitePath(path) || children.some(item => sitePath(item.path.split('#')[0]) === current)
+);
+const photos: Record<string, string> = {
+  'about/': 'reception.jpg',
+  'care/': 'room-special.jpg',
+  'method/': 'ginseng.jpg',
+  'visit/': 'entrance.jpg',
+  'insurance/': 'reception.jpg',
+};
+const links = group?.path === 'care/'
+  ? [{ label: '전체', path: group.path }, ...group.children]
+  : group?.children;
+const photo = group && photos[group.path];
+---
+<div class="page-heading">
+  <div class="wrap heading-inner">
+    <div>
+      <Breadcrumb items={breadcrumbs} />
+      <h1>{title}</h1>
+    </div>
+    {photo && <img class="heading-photo" src={sitePath('img/' + photo)} alt="">}
+  </div>
+</div>
+{group && links && <nav class="section-nav" aria-label={group.label + ' 하위 메뉴'}>
+  <div class="wrap">
+    {links.map(({label, path}) => (
+      <a href={sitePath(path)} aria-current={sitePath(path) === current ? 'page' : undefined}>{label}</a>
+    ))}
+  </div>
+</nav>}

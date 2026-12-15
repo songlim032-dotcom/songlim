@@ -5,10 +5,9 @@ const title = '송림한의원의 한약';
 const description = '송림한의원에서는 30여 년간의 임상 경험을 바탕으로 원장이 직접 한약을 처방하고 조제합니다. 식약처 GMP 인증을 받은 한약재를 사용하며 탕전실까지 원장이 관리합니다.';
 ---
 <Base {title} {description} breadcrumbs={[{ label: '진료방법', path: 'method/' }, { label: title }]}>
-  <div class="wrap page-body prose">
-    <h1>{title}</h1>
+  <div class="wrap page-body prose herbal">
     <h2>송림한의원의 한약은 특별합니다</h2>
-    <figure class="body-grid split-even">
+    <figure class="herb-pair">
       <img class="photo content-photo" src={sitePath('img/herb-pot.jpg')} alt="한지로 봉한 약탕기" width="683" height="683" loading="lazy">
       <img class="photo content-photo" src={sitePath('img/herb-packs.jpg')} alt="한지에 싼 한약재 약첩" width="673" height="683" loading="lazy">
     </figure>
