@@ -8,7 +8,11 @@ import { clinic, herbSummary, medicalClinic, sitePath } from '../data/clinic';
 const description = '인천 제물포구 송림오거리 국민은행 5층 송림한의원입니다. 1995년부터 진료해 온 박정환 원장이 침·약침·한약 상담을 합니다. 진료시간과 오시는 길, 교통사고 자동차보험 등 진료과목을 안내합니다. (옛 인천 동구 송림동)';
 const structuredData = { ...medicalClinic, image: new URL(medicalClinic.image, Astro.site).href };
 ---
-<Base title="친절하게 설명하고 꼼꼼하게 치료합니다" {description}>
+<Base
+  title="친절하게 설명하고 꼼꼼하게 치료합니다"
+  pageTitle={`${clinic.name} | 인천 송림동 진료시간·오시는 길`}
+  {description}
+>
   <meta slot="head" name="naver-site-verification" content="81971505b7d7e4b745c0e8ac97ed18fb70de8e9e" />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <section class="hero" id="top">
